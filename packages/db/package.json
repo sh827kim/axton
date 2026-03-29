@@ -1,0 +1,33 @@
+{
+  "name": "@axton/db",
+  "private": true,
+  "version": "0.0.0",
+  "type": "module",
+  "files": ["dist"],
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    }
+  },
+  "scripts": {
+    "build": "tsup src/index.ts --format esm --dts --external better-sqlite3",
+    "typecheck": "tsc -p tsconfig.json --noEmit",
+    "test": "vitest run",
+    "clean": "rm -rf dist",
+    "db:generate": "drizzle-kit generate",
+    "db:migrate": "drizzle-kit migrate"
+  },
+  "dependencies": {
+    "@axton/shared-types": "workspace:*",
+    "better-sqlite3": "^11",
+    "drizzle-orm": "^0.39",
+    "ulid": "^2.3"
+  },
+  "devDependencies": {
+    "@axton/tsconfig": "workspace:*",
+    "@types/better-sqlite3": "^7",
+    "drizzle-kit": "^0.30",
+    "tsup": "^8.5.0"
+  }
+}

@@ -1,0 +1,21 @@
+{
+  "name": "axton-monorepo",
+  "private": true,
+  "packageManager": "pnpm@10.17.1",
+  "scripts": {
+    "dev": "turbo dev",
+    "build": "turbo build",
+    "typecheck": "turbo typecheck",
+    "test": "turbo test",
+    "clean": "turbo clean"
+  },
+  "devDependencies": {
+    "@types/node": "^24.0.0",
+    "@types/react": "^19.2.2",
+    "@types/react-dom": "^19.2.2",
+    "node-gyp": "^11.4.2",
+    "turbo": "^2.5.8",
+    "typescript": "^5.8.3",
+    "vitest": "^3.2.4"
+  }
+}

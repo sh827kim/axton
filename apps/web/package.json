@@ -1,0 +1,21 @@
+{
+  "name": "@axton/web",
+  "private": true,
+  "version": "0.0.0",
+  "type": "module",
+  "scripts": {
+    "build": "next build",
+    "dev": "next dev",
+    "typecheck": "tsc -p tsconfig.json --noEmit",
+    "clean": "rm -rf .next out"
+  },
+  "dependencies": {
+    "@axton/shared-types": "workspace:*",
+    "next": "^15.3.0",
+    "react": "^19.1.0",
+    "react-dom": "^19.1.0"
+  },
+  "devDependencies": {
+    "@axton/tsconfig": "workspace:*"
+  }
+}

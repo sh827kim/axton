@@ -1,0 +1,29 @@
+{
+  "name": "axton",
+  "private": true,
+  "version": "0.0.0",
+  "type": "module",
+  "files": ["dist"],
+  "bin": {
+    "axton": "./dist/cli.js"
+  },
+  "scripts": {
+    "build": "tsup src/cli.ts src/server.ts src/app.ts --format esm --dts --external better-sqlite3",
+    "dev": "tsx watch src/cli.ts -- start --no-open",
+    "start": "node dist/cli.js start --no-open",
+    "typecheck": "tsc -p tsconfig.json --noEmit",
+    "clean": "rm -rf dist"
+  },
+  "dependencies": {
+    "@axton/db": "workspace:*",
+    "@axton/shared-types": "workspace:*",
+    "@hono/node-server": "^1.14.0",
+    "hono": "^4.7.7",
+    "open": "^10.1.0"
+  },
+  "devDependencies": {
+    "@axton/tsconfig": "workspace:*",
+    "tsup": "^8.5.0",
+    "tsx": "^4.20.0"
+  }
+}

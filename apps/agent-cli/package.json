@@ -1,0 +1,25 @@
+{
+  "name": "axton-agent",
+  "private": true,
+  "version": "0.0.0",
+  "type": "module",
+  "files": ["dist"],
+  "bin": {
+    "axton-agent": "./dist/index.js"
+  },
+  "scripts": {
+    "build": "tsup src/index.ts --format esm --dts",
+    "dev": "tsx src/index.ts",
+    "typecheck": "tsc -p tsconfig.json --noEmit",
+    "clean": "rm -rf dist"
+  },
+  "dependencies": {
+    "@axton/shared-types": "workspace:*",
+    "commander": "^13.1.0"
+  },
+  "devDependencies": {
+    "@axton/tsconfig": "workspace:*",
+    "tsup": "^8.5.0",
+    "tsx": "^4.20.0"
+  }
+}
