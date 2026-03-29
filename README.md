@@ -21,7 +21,8 @@ Axton은 이 문제를 해결합니다:
 ### 서버 실행 (사용자)
 
 ```bash
-npx axton start
+npm install -g axton
+axton start
 ```
 
 브라우저가 자동으로 열리며 현재 워크스페이스 대시보드가 표시됩니다.
@@ -29,18 +30,22 @@ npx axton start
 ### 작업 관리 (Agent)
 
 ```bash
+npm install -g axton-agent
+
 # 워크스페이스 생성
-npx axton-agent workspace create --name "my-project"
+axton-agent workspace create --name "my-project"
 
 # 작업 생성
-npx axton-agent task create --title "인증 구현" --goal "JWT 기반 인증 시스템 추가"
+axton-agent task create --title "인증 구현" --goal "JWT 기반 인증 시스템 추가"
 
 # 상태 업데이트
-npx axton-agent task update <task-id> --status in_progress --progress 30
+axton-agent task update <task-id> --status in_progress --progress 30
 
 # 완료 처리
-npx axton-agent task update <task-id> --status done
+axton-agent task update <task-id> --status done
 ```
+
+전역 설치 없이 일회성 실행만 원하면 `npx axton ...`, `npx axton-agent ...` 도 사용할 수 있습니다.
 
 ## 주요 기능
 
@@ -52,6 +57,7 @@ npx axton-agent task update <task-id> --status done
 - `apps/server` REST API + 정적 웹 서빙 준비
 - `apps/web` 워크스페이스/작업 요약 대시보드
 - `apps/agent-cli` 워크스페이스/작업 관리 CLI
+- npm 공개 배포를 위한 `axton`, `axton-agent` 패키지 메타데이터 정리
 
 ### 다음 단계 예정
 
@@ -174,6 +180,7 @@ pnpm test
 
 구현 계획, 아키텍처 결정 근거, 데이터 모델 상세는 [docs/PLAN.md](docs/PLAN.md)를 참고하세요.
 이번 부트스트랩 범위는 [docs/SPEC.monorepo-bootstrap.md](docs/SPEC.monorepo-bootstrap.md)에 정리되어 있습니다.
+배포 준비 범위는 [docs/SPEC.npm-publish-prep.md](docs/SPEC.npm-publish-prep.md)에 정리되어 있습니다.
 
 ## License
 

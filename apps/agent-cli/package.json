@@ -1,9 +1,32 @@
 {
   "name": "axton-agent",
-  "private": true,
-  "version": "0.0.0",
+  "version": "0.1.0",
+  "description": "Agent-facing CLI for reporting work into an Axton server.",
   "type": "module",
-  "files": ["dist"],
+  "license": "MIT",
+  "homepage": "https://github.com/sh827kim/axton#readme",
+  "bugs": {
+    "url": "https://github.com/sh827kim/axton/issues"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/sh827kim/axton.git",
+    "directory": "apps/agent-cli"
+  },
+  "keywords": [
+    "axton",
+    "ai-agent",
+    "agent-cli",
+    "task-tracking",
+    "commander"
+  ],
+  "engines": {
+    "node": ">=20"
+  },
+  "publishConfig": {
+    "access": "public"
+  },
+  "files": ["dist", "README.md", "LICENSE"],
   "bin": {
     "axton-agent": "./dist/index.js"
   },
@@ -11,13 +34,14 @@
     "build": "tsup src/index.ts --format esm --dts",
     "dev": "tsx src/index.ts",
     "typecheck": "tsc -p tsconfig.json --noEmit",
+    "prepack": "pnpm run build",
     "clean": "rm -rf dist"
   },
   "dependencies": {
-    "@axton/shared-types": "workspace:*",
     "commander": "^13.1.0"
   },
   "devDependencies": {
+    "@axton/shared-types": "workspace:*",
     "@axton/tsconfig": "workspace:*",
     "tsup": "^8.5.0",
     "tsx": "^4.20.0"

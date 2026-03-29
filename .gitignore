@@ -7,6 +7,7 @@ coverage/
 out/
 .tmp/
 *.tsbuildinfo
+*.tgz
 *.db
 *.db-wal
 *.db-shm

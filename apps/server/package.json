@@ -1,27 +1,56 @@
 {
   "name": "axton",
-  "private": true,
-  "version": "0.0.0",
+  "version": "0.1.0",
+  "description": "Local server and dashboard for tracking AI agent work in Axton.",
   "type": "module",
-  "files": ["dist"],
+  "license": "MIT",
+  "homepage": "https://github.com/sh827kim/axton#readme",
+  "bugs": {
+    "url": "https://github.com/sh827kim/axton/issues"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/sh827kim/axton.git",
+    "directory": "apps/server"
+  },
+  "keywords": [
+    "axton",
+    "ai-agent",
+    "cli",
+    "kanban",
+    "hono",
+    "sqlite"
+  ],
+  "engines": {
+    "node": ">=20"
+  },
+  "publishConfig": {
+    "access": "public"
+  },
+  "files": ["dist", "README.md", "LICENSE"],
   "bin": {
     "axton": "./dist/cli.js"
   },
   "scripts": {
-    "build": "tsup src/cli.ts src/server.ts src/app.ts --format esm --dts --external better-sqlite3",
+    "build": "tsup --config tsup.config.ts",
     "dev": "tsx watch src/cli.ts -- start --no-open",
     "start": "node dist/cli.js start --no-open",
     "typecheck": "tsc -p tsconfig.json --noEmit",
+    "prepack": "pnpm run build",
     "clean": "rm -rf dist"
   },
   "dependencies": {
-    "@axton/db": "workspace:*",
-    "@axton/shared-types": "workspace:*",
     "@hono/node-server": "^1.14.0",
+    "better-sqlite3": "^11.10.0",
+    "drizzle-orm": "^0.39.3",
     "hono": "^4.7.7",
-    "open": "^10.1.0"
+    "open": "^10.1.0",
+    "ulid": "^2.3.0",
+    "zod": "^3.24.4"
   },
   "devDependencies": {
+    "@axton/db": "workspace:*",
+    "@axton/shared-types": "workspace:*",
     "@axton/tsconfig": "workspace:*",
     "tsup": "^8.5.0",
     "tsx": "^4.20.0"
